@@ -1,0 +1,1199 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Бархатова Александра | Архитектор и реставратор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: #1e1e1e;
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+         body.modal-open {
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text, .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Шапка сайта */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 4px 20px rgba(0, 0, 0, 0.02);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        header.scrolled {
+            padding: 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            transition: padding 0.3s;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 10;
+        }
+
+        .logo-symbol {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #1a2a2f 0%, #2c3e3b 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease;
+        }
+
+        .logo-symbol i {
+            font-size: 28px;
+            color: #f2e8cf;
+        }
+
+        .logo-text {
+            font-size: 1.55rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, #1e2a2a, #2c423f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo-text span {
+            font-weight: 400;
+            color: #5b6e6a;
+            background: transparent;
+        }
+
+        /* .logo-text span {
+            font-weight: 400;
+            color: #5b6e6a;
+            background: none;
+            -webkit-background-clip: unset;
+        } */
+
+        /* аватар профиля */
+        .profile-avatar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 20px;
+        }
+
+        .avatar-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #9b7b5c;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .avatar-img:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #2c3e2f;
+            display: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #2c3e2f;
+            transition: 0.2s;
+            position: relative;
+            padding: 6px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #9b7b5c;
+            transition: width 0.25s ease;
+        }
+
+        nav ul li a:hover {
+            color: #9b7b5c;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .consult-nav-btn {
+            background: #1e2e2b;
+            color: white !important;
+            padding: 8px 22px !important;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .consult-nav-btn:hover {
+            background: #9b7b5c;
+            transform: translateY(-2px);
+        }
+
+        .consult-nav-btn::after {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+            color: #1e2e2b;
+        }
+
+        /* герой секция */
+        .hero {
+            min-height: 100vh;
+            background: url('images/photo-1487958449943-2429e8be8625.avif') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.05) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            /* color: #ffffff; */
+            /* color: black;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3); */
+            color: #000000;
+            text-shadow: 2px 2px 0 #ffffff, -2px -2px 0 #ffffff, 2px -2px 0 #ffffff, -2px 2px 0 #ffffff;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 1rem auto 0 auto;
+            color: #000000;
+            text-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff;
+        }
+
+        .hero .btn {
+            background: #1e2e2b;
+            color: white;
+            border-radius: 44px;
+            padding: 14px 34px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: all 0.25s;
+            margin-top: 2rem;
+        }
+
+        .hero .btn:hover {
+            background: #9b7b5c;
+            transform: scale(0.98);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1e2e2b;
+            color: white;
+            border: none;
+            border-radius: 44px;
+            padding: 12px 32px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 3px;
+            background: #9b7b5c;
+            display: block;
+            margin: 18px auto 0;
+            border-radius: 3px;
+        }
+
+        /* обо мне */
+        .about {
+            background: #ffffff;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 280px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.4s;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text strong {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .skills {
+            margin-top: 2rem;
+        }
+
+        .skills h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1e2e2b;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .skill-item {
+            margin-bottom: 1.3rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #bebbb6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: #9b7b5c;
+            width: 0%;
+            border-radius: 8px;
+        }
+
+        /* портфолио */
+        .portfolio {
+            background: #f5f5f5;
+            padding: 90px 0;
+        }
+
+         .portfolio-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .portfolio-btn {
+            background: #ffffff;
+            border: 1px solid #9b7b5c;
+            padding: 14px 32px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: #1e2e2b;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .portfolio-btn:hover {
+            background: #9b7b5c;
+            color: white;
+            border-color: #9b7b5c;
+            transform: translateY(-3px);
+        }
+        
+        /* Модальное окно портфолио (полноэкранное) */
+        .portfolio-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .portfolio-modal.active {
+            display: block;
+        }
+
+        .portfolio-modal-header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .portfolio-modal-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .portfolio-modal-header h2 {
+            font-size: 1.8rem;
+            color: #1e2e2b;
+        }
+
+        .close-portfolio-modal {
+            background: #1e2e2b;
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-portfolio-modal:hover {
+            background: #9b7b5c;
+            transform: rotate(90deg);
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 30px 0 40px;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            border: 1px solid #9b7b5c;
+            padding: 8px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #1e2e2b;
+        }
+
+        .filter-btn.active {
+            background: #1e2e2b;
+            color: white;
+            border-color: #1e2e2b;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #9b7b5c;
+            color: white;
+            border-color: #9b7b5c;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #1e2e2b;
+        }
+
+        .portfolio-info p {
+            color: #6b6b6b;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            background: #f0ebe2;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #9b7b5c;
+            font-weight: 500;
+        }
+        /* Модальное окно Lightbox для увеличения фото  */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 48px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lightbox-close:hover {
+            color: #9b7b5c;
+        }
+
+        /* услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: #f5f5f5;
+            padding: 34px 28px;
+            border-radius: 28px;
+            transition: all 0.3s;
+            border: 1px solid #f0ebe2;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.08);
+            border-color: #ddd2c0;
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color: #9b7b5c;
+            margin-bottom: 20px;
+        }
+
+        /* контакты */
+        .contact {
+            background: #f5f5f5;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-details p {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            background: #1e2e2b;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            background: #9b7b5c;
+            transform: translateY(-3px);
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2d9ce;
+            border-radius: 24px;
+            background: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: #121c1a;
+            color: #cfcfcf;
+            padding: 48px 0 28px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ece3d8;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .footer-links a {
+            color: #b9b1a2;
+            text-decoration: none;
+        }
+
+        /* Консультация */
+        .consult-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .consult-modal.active {
+            display: flex;
+        }
+
+        .consult-modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 36px;
+            max-width: 520px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-consult-modal {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 880px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            .profile-avatar .avatar-name {
+                display: none;
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 320px;
+                height: 100vh;
+                background: white;
+                box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+                padding: 100px 32px;
+                transition: 0.3s;
+                z-index: 99;
+            }
+            nav.active {
+                right: 0;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: flex-start;
+            }
+            .header-container {
+                flex-wrap: wrap;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <div class="container header-container">
+        <div class="logo-container">
+            <div class="logo-symbol">
+                <i class="fas fa-drafting-compass"></i>
+            </div>
+            <div class="logo-text">
+                Бархатова А.<span> | Архитектура</span>
+            </div>
+            <div class="profile-avatar">
+                <img src="images/1.jpg" alt="Александра Бархатова" class="avatar-img">
+                <span class="avatar-name">Александра</span>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#" id="consultBtn" class="consult-nav-btn">Консультация</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+ <section class="hero" id="home">
+    <div class="container hero-content">
+        <h1>Архитектурные решения от Бархатовой Александры</h1>
+        <p>Создаю уникальные пространства, сочетающие функциональность, эстетику и инновационные решения</p>
+        <a href="#portfolio" class="btn">Смотреть работы</a>
+    </div>
+</section>
+<section class="section about" id="about">
+    <div class="container">
+        <h2 class="section-title">Обо мне</h2>
+        <div class="about-content">
+            <div class="about-img">
+                <img src="images/1.jpg" alt="Бархатова Александра">
+            </div>
+            <div class="about-text">
+                <h3>Бархатова Александра Сергеевна</h3>
+                <p style="text-indent: 20px;">Дипломированный архитектор, специалист по реконструкции и реставрации. 9 лет в профессии: от эскиза до ввода в эксплуатацию. Сочетаю наследие классической школы и передовые BIM-технологии.</p>
+                <p><strong><u>Образование:</u></strong> СФУ Институт Архитектуры и Дизайна, специализация «Архитектор» (2019), Магистратура СФУ Институт Архитектуры и Дизайна, специализация «Реконструкция и реставрация наследия» (2025), а также юридическое образование (СПбУТУиЭ).</p>
+                <p><strong><u>Программный стек:</u></strong> Revit, ArchiCAD, Rhino, 3ds Max, Lumion, Cinema 4D, Dynamo, V-Ray, Figma, After Effects, Python для автоматизации.</p>
+                <p>Работала в ведущих архитектурных бюро и строительных компаниях России и Европы, с 2024 года веду независимую практику.</p>
+                <div class="skills">
+                    <h4><u>Компетенции</u></h4>
+                    <div class="skill-item"><div class="skill-name"><span>Архитектурное проектирование</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" data-width="95"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>BIM / цифровое моделирование</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" data-width="90"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>Реставрация наследия</span><span>92%</span></div><div class="skill-bar"><div class="skill-progress" data-width="92"></div></div></div>
+                    <div class="skill-item"><div class="skill-name"><span>Визуализация / CGI</span><span>98%</span></div><div class="skill-bar"><div class="skill-progress" data-width="98"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция с кнопками портфолио (проектов нет на главной) -->
+<section class="section portfolio" id="portfolio">
+    <div class="container">
+        <h2 class="section-title">Портфолио</h2>
+        <div class="portfolio-buttons">
+            <button class="portfolio-btn" data-category="all">Все проекты</button>
+            <button class="portfolio-btn" data-category="residential">Жилые дома</button>
+            <button class="portfolio-btn" data-category="restoration">Реставрация</button>
+            <button class="portfolio-btn" data-category="landscape">Ландшафты и парки</button>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно портфолио (открывается при нажатии на кнопки) -->
+<div class="portfolio-modal" id="portfolioModal">
+    <div class="portfolio-modal-header">
+        <div class="container">
+            <h2><i class="fas fa-drafting-compass"></i> Портфолио проектов</h2>
+            <button class="close-portfolio-modal" id="closePortfolioModal">&times;</button>
+        </div>
+    </div>
+    <div class="container">
+        <div class="portfolio-filters" id="modalFilters">
+            <button class="filter-btn active" data-filter="all">Все проекты</button>
+            <button class="filter-btn" data-filter="residential">Жилые дома</button>
+            <button class="filter-btn" data-filter="restoration">Реставрация</button>
+            <button class="filter-btn" data-filter="landscape">Ландшафты и парки</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+</div>
+
+<section class="section services" id="services">
+    <div class="container">
+        <h2 class="section-title">Архитектурные услуги</h2>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon"><i class="fas fa-draw-polygon"></i></div><h3>Проектирование зданий</h3><p>Жилые дома, коттеджи, общественные интерьеры, полный пакет документации.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-landmark"></i></div><h3>Реставрация памятников</h3><p>Научная реставрация, консервация, приспособление объектов культурного наследия.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-city"></i></div><h3>Реконструкция</h3><p>Модернизация зданий, изменение функционала с сохранением архитектурной ценности.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-tree"></i></div><h3>Ландшафт и парки</h3><p>Сады, общественные пространства, комплексное благоустройство территорий.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-hard-hat"></i></div><h3>Авторский надзор</h3><p>Контроль строительства, выезды на объект, работа с подрядчиками.</p></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Экспертные консультации</h3><p>Аудит проектов, подбор материалов, колористика и светодизайн.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Назначить встречу:</h3>
+                <div class="contact-details">
+                    <p><i class="fas fa-map-pin"></i> г. Красноярск, ул. Норильская, 52а</p>
+                    <p><i class="fas fa-phone-alt"></i> +7 (902) 918-38-64</p>
+                    <p><i class="fas fa-envelope"></i> barkhatova1818@mail.ru</p>
+                    <p><i class="fab fa-telegram"></i> @barkhatova_arch</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" target="_blank" aria-label="Behance"><i class="fab fa-behance"></i></a>
+                    <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" target="_blank" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="feedbackForm">
+                    <div class="form-group"><input type="text" placeholder="Ваше имя" id="nameInput" required></div>
+                    <div class="form-group"><input type="email" placeholder="E-mail" id="emailInput" required></div>
+                    <div class="form-group"><input type="tel" placeholder="Телефон"></div>
+                    <div class="form-group"><textarea placeholder="Опишите идею, вопрос или оставьте отзыв" rows="4" required></textarea></div>
+                    <button type="submit" class="btn">Отправить →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <a href="#" class="footer-logo">Бархатова Александра</a>
+        <div class="footer-links">
+            <a href="#home">Главная</a><a href="#about">Обо мне</a><a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#contact">Контакты</a><a href="#">Политика конфиденциальности</a>
+        </div>
+        <p class="copyright">© 2025 Архитектурное бюро Александры Бархатовой. Все проекты уникальны.</p>
+    </div>
+</footer>
+
+<!-- Модалка консультации -->
+<div class="consult-modal" id="consultModal">
+    <div class="consult-modal-content">
+        <span class="close-consult-modal" id="closeConsultModal">&times;</span>
+        <h2 style="margin-bottom: 1rem;">Бесплатная консультация</h2>
+        <form id="consultForm">
+            <div class="form-group"><input type="text" placeholder="Ваше имя" required></div>
+            <div class="form-group"><input type="tel" placeholder="Телефон" required></div>
+            <div class="form-group"><input type="email" placeholder="Email" required></div>
+            <div class="form-group">
+                <select required><option value="" disabled selected>Тип услуги</option><option>Архитектурное проектирование</option><option>Реставрация</option><option>Реконструкция</option><option>Ландшафтный дизайн</option><option>Авторский надзор</option></select>
+            </div>
+            <div class="form-group"><textarea placeholder="Кратко о проекте" rows="3"></textarea></div>
+            <button type="submit" class="btn">Записаться</button>
+        </form>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Увеличенное изображение">
+</div>
+<script>
+
+   (function() {
+        // Данные проектов
+        const projects = [
+            { id: 1, title: "ЖК «Портовый» г.Красноярск", desc: "Жилой комплекс, городская застройка", category: "residential", img: "images/портфолио/жилые комплексы и интерьерные решения/ЖК Портовый/2.png", tags: ["Многоэтажка", "Набережная"] },
+            { id: 2, title: "Реставрация православного храма", desc: "Полная реконструкция", category: "restoration", img: "images/портфолио/реставрация/православный храм/0004.png", tags: ["Реставрация", "ОКН"] },
+            { id: 3, title: "Парк Курорт SREDA Millionaries республика Адыгея", desc: "Ландшафтный проект городского парка курорта", category: "landscape", img: "images/портфолио/ланшафты и парки/Парк Курорт SREDA Millionaries/007.png", tags: ["Ландшафт", "Парк"] },
+            { id: 4, title: "ЖК «Калина-Долина» г.Красноярск", desc: "Эко-архитектура с панорамным остеклением", category: "residential", img: "images/портфолио/жилые комплексы и интерьерные решения/ЖК Калина-Долина г.Красноярск/1.png", tags: ["Развитие инфраструктуры города"] },
+            { id: 5, title: "Реставрация дугана «Деважин» г.Улан-Удэ, Иволгинский дацан", desc: "Деважин", category: "restoration", img: "images/портфолио/реставрация/Дугаан Деважин/002.png", tags: ["Дуган", "Реставрация"] },
+            { id: 6, title: "Развитие сел и городов Чеченской республики", desc: "Парковые зоны", category: "landscape", img: "images/портфолио/ланшафты и парки/развитие сел и городов Чеченской республики/14.png", tags: ["Ландшафт", "Парки"] },
+            { id: 7, title: "Индастриал парк Томилино 1 г. Москва", desc: "Парковые зоны", category: "landscape", img: "images/портфолио/ланшафты и парки/Индастриал парк Томилино 1 г. Москва/01.png", tags: ["Ландшафт", "Парк"] }
+        ];
+
+        // Элементы
+        const portfolioModal = document.getElementById('portfolioModal');
+        const closePortfolioModal = document.getElementById('closePortfolioModal');
+        const portfolioGrid = document.getElementById('portfolioGrid');
+        const modalFilterBtns = document.querySelectorAll('#modalFilters .filter-btn');
+        const portfolioSectionBtns = document.querySelectorAll('.portfolio-btn');
+        
+        let currentFilter = 'all';
+
+        // Функция отображения проектов внутри модального окна
+        function renderProjects(filter) {
+            if (!portfolioGrid) return;
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+            portfolioGrid.innerHTML = filtered.map(project => `
+                <div class="portfolio-item" data-id="${project.id}">
+                    <img src="${project.img}" alt="${project.title}" class="portfolio-img" loading="lazy">
+                    <div class="portfolio-info">
+                        <h3>${project.title}</h3>
+                        <p>${project.desc}</p>
+                        ${project.tags.map(tag => `<span class="portfolio-tag">${tag}</span>`).join(' ')}
+                    </div>
+                </div>
+            `).join('');
+            
+            // Обработчики для лайтбокса
+            document.querySelectorAll('#portfolioGrid .portfolio-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const img = item.querySelector('.portfolio-img').src;
+                    openLightbox(img);
+                });
+            });
+        }
+
+        // Открыть модальное окно портфолио
+        function openPortfolioModal(category) {
+            currentFilter = category;
+            // Обновляем активный фильтр в модалке
+            modalFilterBtns.forEach(btn => {
+                const filterValue = btn.getAttribute('data-filter');
+                if (filterValue === category) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            renderProjects(currentFilter);
+            portfolioModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрыть модальное окно портфолио
+        function closePortfolioModalFunc() {
+            portfolioModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Обработчики кнопок на главной странице
+        portfolioSectionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+                openPortfolioModal(category);
+            });
+        });
+
+        // Закрытие модалки
+        if (closePortfolioModal) {
+            closePortfolioModal.addEventListener('click', closePortfolioModalFunc);
+        }
+        portfolioModal.addEventListener('click', (e) => {
+            if (e.target === portfolioModal) closePortfolioModalFunc();
+        });
+
+        // Фильтры внутри модального окна
+        modalFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modalFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                renderProjects(currentFilter);
+            });
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        
+        function openLightbox(src) {
+            if (lightbox && lightboxImg) {
+                lightboxImg.src = src;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeLightbox() {
+            if (lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+        
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+        // ---------- ОСТАЛЬНЫЕ СКРИПТЫ ----------
+        // мобильное меню
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('mainNav');
+        if (mobileBtn && nav) {
+            mobileBtn.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                mobileBtn.innerHTML = nav.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                    if (mobileBtn) mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // header scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+        
+        // плавный скролл
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // анимация скилл баров
+        const skillBars = document.querySelectorAll('.skill-progress');
+        function animateSkills() {
+            skillBars.forEach(bar => {
+                const widthVal = bar.getAttribute('data-width');
+                if (widthVal && !bar.style.width) {
+                    bar.style.width = widthVal + '%';
+                }
+            });
+        }
+        const aboutSection = document.querySelector('#about');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateSkills();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        if (aboutSection) observer.observe(aboutSection);
+        else animateSkills();
+        
+        // модалка консультации
+        const consultBtn = document.getElementById('consultBtn');
+        const consultModal = document.getElementById('consultModal');
+        const closeConsultModal = document.getElementById('closeConsultModal');
+        if (consultBtn && consultModal) {
+            consultBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                consultModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            const closeConsultModalFunc = () => {
+                consultModal.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+            closeConsultModal.addEventListener('click', closeConsultModalFunc);
+            window.addEventListener('click', (e) => { if (e.target === consultModal) closeConsultModalFunc(); });
+        }
+        
+        // отправка форм
+        const feedbackForm = document.getElementById('feedbackForm');
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('✨ Спасибо, Александра свяжется с вами в ближайшее время!');
+                feedbackForm.reset();
+            });
+        }
+        const consultForm = document.getElementById('consultForm');
+        if (consultForm) {
+            consultForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('📐 Заявка принята! Мы подготовим для вас персональное предложение.');
+                consultForm.reset();
+                if (consultModal) consultModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // эффект логотипа
+        const logoSymbol = document.querySelector('.logo-symbol');
+        if (logoSymbol) {
+            logoSymbol.addEventListener('mouseenter', () => {
+                logoSymbol.style.transform = 'rotate(2deg) scale(1.02)';
+            });
+            logoSymbol.addEventListener('mouseleave', () => {
+                logoSymbol.style.transform = 'rotate(0deg) scale(1)';
+            });
+        }
+    })();
+</script>
+</body>
+</html>
